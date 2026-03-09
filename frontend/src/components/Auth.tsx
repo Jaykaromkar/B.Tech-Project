@@ -108,34 +108,34 @@ export default function Auth({ onLogin }: AuthProps) {
   }
 
   return (
-    <div className="h-screen w-screen flex items-center justify-center p-4  overflow-hidden  inset-0 bg-gradient-to-br from-purple-100 via-blue-50 to-cyan-50">
+    <div className="min-h-screen w-screen flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative">
+      {/* Background gradient orbs */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl"></div>
       
       {/* Main Auth Card Container */}
-      <div className="  bg-white rounded-3xl shadow-2xl overflow-hidden relative max-w-5xl w-full z-10">
+      <div className="bg-gradient-to-br from-slate-800/80 to-purple-900/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden relative max-w-5xl w-full z-10 border border-purple-500/20">
         <div className="flex h-[550px]">
           {/* Left Side - Auth Form */}
           <div className="w-full md:w-1/2 p-4 md:p-8 flex flex-col justify-center">
             <div className="w-full max-w-sm mx-auto">
               {/* Logo */}
-              <div className="mb-4">
+              <div className="mb-6">
                 <div className="flex items-center space-x-2">
-                  {/* <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
-                  </div> */}
-                  <span className="text-black text-xl font-semibold">Precise-ai</span>
+                  <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Precise AI</h1>
                 </div>
               </div>
 
-              <div className="mb-4">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              <div className="mb-8">
+                <h2 className="text-3xl font-extrabold text-white mb-2">
                   {isResetPassword ? 'Reset Password' : (isLogin ? 'Welcome Back!' : 'Create Your Account')}
                 </h2>
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-400 text-sm">
                   {isResetPassword ? 'Enter your email to reset password' : (isLogin ? 'Please enter log in details below' : 'Please enter your details to create account')}
                 </p>
               </div>
 
-              <form onSubmit={handleAuth} className="space-y-3">
+              <form onSubmit={handleAuth} className="space-y-4">
                 {/* Only show name field for registration */}
                 {!isLogin && !isResetPassword && (
                   <div>
@@ -144,7 +144,7 @@ export default function Auth({ onLogin }: AuthProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
-                      className="w-full px-4 py-2 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200 text-gray-900 placeholder-gray-400"
+                      className="w-full px-4 py-3 bg-slate-700/50 border border-purple-500/30 rounded-xl focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-200 text-white placeholder-gray-400"
                       placeholder="Full Name"
                     />
                   </div>
@@ -156,7 +156,7 @@ export default function Auth({ onLogin }: AuthProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200 text-gray-900 placeholder-gray-400"
+                    className="w-full px-4 py-3 bg-slate-700/50 border border-purple-500/30 rounded-xl focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-200 text-white placeholder-gray-400"
                     placeholder="Email"
                   />
                 </div>
@@ -170,12 +170,12 @@ export default function Auth({ onLogin }: AuthProps) {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={6}
-                      className="w-full px-4 py-2 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200 text-gray-900 placeholder-gray-400 pr-12"
+                      className="w-full px-4 py-3 bg-slate-700/50 border border-purple-500/30 rounded-xl focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-200 text-white placeholder-gray-400 pr-12"
                       placeholder="Password"
                     />
                     <div
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors duration-200 cursor-pointer"
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-cyan-400 transition-colors duration-200 cursor-pointer"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         {showPassword ? (
@@ -192,7 +192,7 @@ export default function Auth({ onLogin }: AuthProps) {
                   <div className="text-right">
                     <span
                       onClick={() => switchMode('reset')}
-                      className="text-sm text-gray-600 hover:text-gray-800 cursor-pointer font-medium"
+                      className="text-sm text-gray-400 hover:text-cyan-400 cursor-pointer font-medium transition-colors duration-200"
                     >
                       Forgot password?
                     </span>
@@ -200,13 +200,13 @@ export default function Auth({ onLogin }: AuthProps) {
                 )}
 
                 {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
+                  <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-xl text-sm">
                     {error}
                   </div>
                 )}
 
                 {message && (
-                  <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl text-sm">
+                  <div className="bg-green-500/10 border border-green-500/30 text-green-300 px-4 py-3 rounded-xl text-sm">
                     {message}
                   </div>
                 )}
@@ -214,9 +214,9 @@ export default function Auth({ onLogin }: AuthProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`w-full py-2 px-4 rounded-xl font-medium text-white transition-all duration-200 text-sm ${loading
-                    ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-purple-600 hover:bg-purple-800'
+                  className={`w-full py-3 px-4 rounded-xl font-semibold text-white transition-all duration-200 text-sm ${loading
+                    ? 'bg-gray-600 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 shadow-lg hover:shadow-cyan-500/50'
                     }`}
                 >
                   {loading ? (
@@ -230,14 +230,14 @@ export default function Auth({ onLogin }: AuthProps) {
                 </button>
               </form>
 
-              <div className="mt-3 text-center text-gray-500 text-xs">
-                or continue
+              <div className="mt-4 text-center text-gray-500 text-xs">
+                or continue with
               </div>
               {/* Google Sign In Button */}
-              <div className="mt-2">
+              <div className="mt-3">
                 <button
                   type="button"
-                  className="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-xl !bg-white text-gray-600 hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 text-sm shadow-sm"
+                  className="w-full flex items-center justify-center px-4 py-3 border border-purple-500/30 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-gray-300 hover:text-cyan-400 transition-all duration-200 text-sm hover:border-cyan-400/50"
                 >
                   <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -250,33 +250,33 @@ export default function Auth({ onLogin }: AuthProps) {
               </div>
 
               {/* Navigation Links */}
-              <div className="mt-4 text-center">
+              <div className="mt-6 text-center">
                 {isResetPassword ? (
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div>
                       <span
                         onClick={() => switchMode('login')}
-                        className="text-gray-600 hover:text-gray-800 cursor-pointer font-bold text-sm"
+                        className="text-gray-300 hover:text-cyan-400 cursor-pointer font-semibold text-sm transition-colors duration-200"
                       >
                         ← Back to Login
                       </span>
                     </div>
-                    <div className="text-gray-400 text-sm">or</div>
+                    <div className="text-gray-500 text-sm">or</div>
                     <div>
                       <span
                         onClick={() => switchMode('signup')}
-                        className="text-gray-600 hover:text-gray-800 cursor-pointer font-bold text-sm"
+                        className="text-gray-300 hover:text-cyan-400 cursor-pointer font-semibold text-sm transition-colors duration-200"
                       >
                         Create New Account
                       </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-gray-500 text-sm">
+                  <div className="text-gray-400 text-sm">
                     {isLogin ? "Don't have an account? " : "Already have an account? "}
                     <span
                       onClick={() => switchMode(isLogin ? 'signup' : 'login')}
-                      className="text-black hover:text-gray-700 cursor-pointer font-bold underline"
+                      className="text-cyan-400 hover:text-cyan-300 cursor-pointer font-semibold underline transition-colors duration-200"
                     >
                       {isLogin ? 'Sign Up' : 'Sign In'}
                     </span>
@@ -291,73 +291,73 @@ export default function Auth({ onLogin }: AuthProps) {
             {/* Illustration Container with margins */}
             <div className="relative w-full h-full max-w-md">
               {/* Dark background with rounded corners and margins */}
-              <div className="bg-gradient-to-br from-gray-900 to-black rounded-2xl shadow-xl p-8 h-full relative overflow-hidden">
+              <div className="bg-gradient-to-br from-purple-900/40 to-cyan-900/40 border border-cyan-500/20 rounded-2xl shadow-xl p-8 h-full relative overflow-hidden backdrop-blur-sm">
                 {/* Geometric background elements */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute top-8 right-8 w-16 h-16 border border-gray-600 rotate-45"></div>
-                  <div className="absolute bottom-8 left-8 w-12 h-12 border border-gray-600 -rotate-12"></div>
+                <div className="absolute inset-0 opacity-20">
+                  <div className="absolute top-8 right-8 w-16 h-16 border border-cyan-400/40 rotate-45"></div>
+                  <div className="absolute bottom-8 left-8 w-12 h-12 border border-purple-400/40 -rotate-12"></div>
                 </div>
 
                 {/* Floating geometric shapes */}
-                <div className="absolute top-8 right-12 w-2 h-2 bg-yellow-400 rotate-45"></div>
-                <div className="absolute bottom-16 left-8 w-3 h-3 bg-green-400 rounded-full"></div>
-                <div className="absolute top-20 left-6 w-1.5 h-1.5 bg-green-400 rotate-45"></div>
+                <div className="absolute top-8 right-12 w-2 h-2 bg-cyan-400 rotate-45"></div>
+                <div className="absolute bottom-16 left-8 w-3 h-3 bg-purple-400 rounded-full"></div>
+                <div className="absolute top-20 left-6 w-1.5 h-1.5 bg-pink-400 rotate-45"></div>
 
                 {/* Character illustration container */}
                 <div className="relative z-10 flex flex-col items-center justify-center h-full py-4">
                   {/* Hexagonal container with character */}
                   <div className="relative mb-3 transform scale-75">
                     {/* Hexagonal background */}
-                    <div className="relative bg-gradient-to-br from-purple-900/20 to-blue-900/20 border border-purple-400/30 rounded-2xl p-6 backdrop-blur-sm">
+                    <div className="relative bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 rounded-2xl p-6 backdrop-blur-sm">
                       {/* Purple crystal on top */}
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                        <div className="w-6 h-6 bg-gradient-to-br from-purple-400 to-purple-600 transform rotate-45 rounded-lg shadow-lg shadow-purple-500/50"></div>
+                        <div className="w-6 h-6 bg-gradient-to-br from-cyan-400 to-purple-500 transform rotate-45 rounded-lg shadow-lg shadow-cyan-500/50"></div>
                       </div>
 
                       {/* 3D Character */}
                       <div className="flex items-center justify-center w-32 h-32">
                         <div className="relative">
                           {/* Character body */}
-                          <div className="w-12 h-18 bg-gradient-to-b from-blue-400 to-blue-600 rounded-t-full mx-auto"></div>
+                          <div className="w-12 h-18 bg-gradient-to-b from-cyan-400 to-purple-600 rounded-t-full mx-auto shadow-lg shadow-cyan-500/50"></div>
 
                           {/* Character arms */}
-                          <div className="absolute top-4 -left-3 w-6 h-2 bg-pink-200 rounded-full transform -rotate-12"></div>
-                          <div className="absolute top-4 -right-3 w-6 h-2 bg-pink-200 rounded-full transform rotate-12"></div>
+                          <div className="absolute top-4 -left-3 w-6 h-2 bg-cyan-300 rounded-full transform -rotate-12 shadow-lg"></div>
+                          <div className="absolute top-4 -right-3 w-6 h-2 bg-cyan-300 rounded-full transform rotate-12 shadow-lg"></div>
 
                           {/* Laptop */}
-                          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-8 h-6 bg-gray-600 rounded-sm">
-                            <div className="w-full h-4 bg-gray-700 rounded-t-sm"></div>
-                            <div className="absolute top-0.5 left-0.5 w-7 h-3 bg-blue-400 rounded-sm"></div>
+                          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-8 h-6 bg-gray-700 rounded-sm">
+                            <div className="w-full h-4 bg-gray-800 rounded-t-sm"></div>
+                            <div className="absolute top-0.5 left-0.5 w-7 h-3 bg-cyan-400 rounded-sm shadow-lg shadow-cyan-500/50"></div>
                           </div>
 
                           {/* Character head */}
-                          <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-b from-pink-200 to-pink-300 rounded-full"></div>
+                          <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-b from-pink-300 to-pink-400 rounded-full shadow-lg shadow-pink-500/50"></div>
 
                           {/* Hair */}
-                          <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-4 bg-gradient-to-b from-amber-700 to-amber-800 rounded-t-full"></div>
+                          <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-4 bg-gradient-to-b from-amber-600 to-amber-700 rounded-t-full"></div>
                         </div>
                       </div>
 
-                      {/* Green circle bottom right */}
-                      <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-400 rounded-full opacity-80"></div>
-                      {/* Yellow triangle bottom left */}
-                      <div className="absolute -bottom-1 -left-1 w-0 h-0 border-l-3 border-r-3 border-b-4 border-l-transparent border-r-transparent border-b-yellow-400"></div>
+                      {/* Cyan circle bottom right */}
+                      <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-cyan-400 rounded-full opacity-80 shadow-lg shadow-cyan-500/50"></div>
+                      {/* Purple triangle bottom left */}
+                      <div className="absolute -bottom-1 -left-1 w-0 h-0 border-l-3 border-r-3 border-b-4 border-l-transparent border-r-transparent border-b-purple-400"></div>
                     </div>
                   </div>
 
                   {/* Text content */}
                   <div className="text-center text-white">
-                    <h1 className="text-2xl font-bold mb-2">Cashe</h1>
+                    <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">Precise AI</h1>
                     <p className="text-gray-300 text-xs leading-relaxed max-w-xs">
-                      Your intelligent assistant
+                      Your intelligent document analysis assistant
                     </p>
                   </div>
 
                   {/* Progress dots */}
                   <div className="flex space-x-1.5 mt-4">
-                    <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
-                    <div className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
-                    <div className="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
+                    <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-lg shadow-cyan-500/50"></div>
+                    <div className="w-1.5 h-1.5 bg-purple-400/60 rounded-full"></div>
+                    <div className="w-1.5 h-1.5 bg-purple-400/30 rounded-full"></div>
                   </div>
                 </div>
               </div>

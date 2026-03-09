@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 from src.core.config import settings
 from src.api import documents, sessions, query
+from src.api import contact
 
 # Create FastAPI app
 app = FastAPI(
@@ -32,6 +33,7 @@ app.add_middleware(
 app.include_router(documents.router)
 app.include_router(sessions.router)
 app.include_router(query.router)
+app.include_router(contact.router)
 
 @app.get("/")
 async def root():
